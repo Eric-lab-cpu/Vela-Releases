@@ -1,10 +1,10 @@
-# Vela · Windows 4.0.0 与 Linux 0.8.0
+# Vela · Windows 4.3.0 与 Linux 0.8.0
 
 EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件、表格和脚本，也可以选择接入模型，逐步审阅项目修复。
 
 | 平台 | 程序与安装包 | 哈希与版本说明 |
 | --- | --- | --- |
-| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.0.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.0.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.0.0/Vela-4.0.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.0.0/SHA256SUMS.txt) · [4.0.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.0.0) |
+| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/Vela-4.3.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/SHA256SUMS.txt) · [4.3.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.3.0) |
 | Linux x64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/vela_0.8.0_amd64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Vela-0.8.0-linux-x64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Linux-SHA256SUMS.txt) · [0.8.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.0) |
 | Linux ARM64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/vela_0.8.0_arm64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Vela-0.8.0-linux-arm64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Linux-SHA256SUMS.txt) · [0.8.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.0) |
 
@@ -17,6 +17,35 @@ EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件
 - Windows 命令失败后按 Ctrl+Shift+U，核对附件后再发送。使用支持原生工具调用的模型可选择「协作」，逐次确认源码、差异和测试。项目复测需要已配置的 WSL2。建议先提交或备份工作，只对可信项目运行测试。逐文件替换可能留下部分修改，请核对后选择保留或撤销。
 
 软件管理 `pkg` 会显示操作草稿。离线 ZIP 附带签名扩展示例，可在解压目录内运行 `plugin inspect examples/harvest.vela` 查看声明。系统运行时、WSL、包管理器和模型权重需另行准备。
+
+## Windows 脚本、测试与调试
+
+离线 ZIP 自带一个计价模块和两个测试。在解压目录打开 Vela Shell，按顺序试用下面四条命令。
+
+```text
+检查脚本 examples/receipt.vesh
+脚本 examples/receipt.vesh
+测试脚本 examples/receipt.vesh
+调试脚本 examples/receipt.vesh
+```
+
+调试会停在第一条可执行语句。输入 `break 4`、`continue` 和 `print total`，可看到合计 50。再用 `continue` 完成。输入 `step` 进入函数，`next` 跨过调用，`stack` 查看调用栈，`locals` 查看局部变量名。`break money.vesh:3` 可指定模块中的语句，`delete 4` 取消断点，`quit` 停止。调试器使用标准输入，建议在独立终端运行，避免脚本同时读取输入。断点按文件名和行号匹配，不同目录的同名模块可能同时命中。
+
+模块使用 `import money.vesh as money` 导入。路径相对当前脚本，只允许子目录内的普通 .vesh 文件，顶层只允许定义和导入。函数可用 int、decimal、text、bool 约束参数。`call money.subtotal 12.5 4 into total` 接收 `return` 返回的值。也可用「导入、为、定义、调用、存入、返回、尝试、抛出、捕获、结束」。try / catch 捕获运行错误、显式 throw 和非零命令结果。退出与用户中断仍会结束脚本。
+
+独立程序支持 `--check-script`、`--debug`、`--test` 和 `--format-script`。格式化只向标准输出写入调整了块缩进的脚本。结构检查不会运行脚本中的命令。测试只执行当前脚本中以 `test_` 或 `测试_` 开头的无参函数，每个用例使用独立进程。失败或未发现测试均返回非零状态。脚本、调试和测试以当前用户身份运行，共享磁盘和网络权限，请先审阅脚本及其依赖。
+
+## Windows 命令与诊断
+
+在 Vela Shell 输入 `命令规范 筛选` 查看命令别名、参数、示例和类型提示。`语法树 'seq 5 | sum'` 只解析文字。独立程序提供 `--spec`、`--ast` 和 `--complete`，供编辑器和助手获取同一份信息。类型未确定时标为 dynamic。外部程序和含变量的参数需到执行时再确认。
+
+中文脚本可写 `遍历 数 在 1..5`、`打印 $数`、`结束`，每句占一行。管道试用 `seq 5 | from-lines n | 筛选 n 大于等于 3`。输入 `from-lines 姓名 | select 姓` 后按 Tab 补全字段。
+
+## Windows 类型流与原始字节
+
+`rows --csv --schema 价格:decimal,数量:int 销售.csv | 筛选 数量 大于 0 | sum 价格` 只转换指定字段，文本编号可保留前导零。默认输入为逐行 JSON，也支持 `--tsv`。可选类型有 int、decimal、bool、text、time、bytes 和 json。时间用 ISO 8601，缺省时区按 UTC，字节字段用 Base64。JSON 的 null 保留，缺列或转换失败会报告位置。
+
+以 rows 起始的筛选、选列、截取、跳过、排序、计数和数值聚合可保留进程内类型。sort-by 最多收集十万行。接其他工具时使用逐行 JSON，时间与字节按上面的文本格式传递。`bytes image.png | byte-slice 0 8 | hex` 检查文件头，`bytes image.png | byte-count` 统计大小。原始字节请接二进制工具或写入文件。
 
 ## Linux 预览
 
