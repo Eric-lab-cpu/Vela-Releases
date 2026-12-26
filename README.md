@@ -1,14 +1,33 @@
-# Vela · Windows 4.3.0 与 Linux 0.8.0
+# Vela · Windows 4.5.0 与 Linux 0.9.0
 
 EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件、表格和脚本，也可以选择接入模型，逐步审阅项目修复。
 
 | 平台 | 程序与安装包 | 哈希与版本说明 |
 | --- | --- | --- |
-| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/Vela-4.3.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.3.0/SHA256SUMS.txt) · [4.3.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.3.0) |
-| Linux x64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/vela_0.8.0_amd64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Vela-0.8.0-linux-x64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Linux-SHA256SUMS.txt) · [0.8.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.0) |
-| Linux ARM64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/vela_0.8.0_arm64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Vela-0.8.0-linux-arm64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.8.0/Linux-SHA256SUMS.txt) · [0.8.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.0) |
+| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/Vela-4.5.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/SHA256SUMS.txt) · [4.5.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.5.0) |
+| Linux x64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/vela_0.9.0_amd64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Vela-0.9.0-linux-x64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Linux-SHA256SUMS.txt) · [0.9.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.9.0) |
+| Linux ARM64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/vela_0.9.0_arm64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Vela-0.9.0-linux-arm64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Linux-SHA256SUMS.txt) · [0.9.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.9.0) |
 
 [Windows 最新稳定版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/latest) · [全部版本](https://github.com/Eric-lab-cpu/Vela-Releases/releases)
+
+请选择表中的发行附件。GitHub 自动生成的 Source code 压缩包仅包含发行仓库说明。部分包中保留了打包时的候选版说明，发布状态以本页链接的 Releases 为准。
+
+## 本次更新
+
+- **Windows 4.5.0** 支持后台作业排队、CPU 和内存限制。打开 Agent → 工具 → 工具与授权，可选择本机模型、按工具实测结果自动选模、设置轮数与时间上限，或请求第二个模型复核。自动探测可能产生费用，远程探测和复核均需确认。
+- **[Windows 4.4.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.4.0)** 新增 `进程树`、`服务列表` 和文件批处理。`batch rename '*.txt' 草稿 定稿` 只生成预演。先用 `batch show 编号` 核对，再用 `batch apply 编号` 执行，`batch undo 编号` 撤销。外部写入可能造成冲突。
+- **Linux 0.9.0** 新增任务暂停和恢复、补丁状态核对、桌面密钥库以及 Bash、Zsh、Fish 前台环境识别。前两版分别提供[连接诊断与修复可靠性改进](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.1)和[用户安装与版本回退](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.8.2)。
+
+在新开的 Windows Vela Shell 窗格中试用后台作业。
+
+```text
+jobs --limit 2
+bg --timeout 30 --cpu 40 --memory 256 -c 'seq 100000 | sum'
+jobs --json | table id state ms queuedMs
+wait 1
+```
+
+`wait` 后填写实际返回的任务号。CPU 参数为百分比，内存参数为 MiB。作业随会话退出而停止。
 
 ## 三个可以立即尝试的操作
 
@@ -49,7 +68,13 @@ EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件
 
 ## Linux 预览
 
-解压对应便携包后运行 `./Vela` 或 `./vesh`，或在 Debian 系系统安装对应架构的 DEB。桌面端依赖 GTK 3、VTE 2.91、Python 3 和 PyGObject。工作区支持项目索引、补丁草稿、审阅与复测。Linux 撤销快照以用户私有权限保存明文，敏感项目请评估存储风险。通过 `./Vela --check-update` 检查预览更新，下载并核对后手动替换。x64 已在 WSL2 和 WSLg 中测试。ARM64 仅做了 QEMU 命令行抽测。原生设备、系统级安装回退和 ARM64 桌面待验证。
+Linux 通过 GitHub 的 Pre-release 通道提供更新。按架构下载对应的 DEB 或便携包。GTK 界面需要 GTK 3、VTE 2.91、Python 3 和 PyGObject。x64 已在 WSL2、WSLg 与独立 QEMU 客体分项验证，ARM64 仅进行了 QEMU 用户态命令行抽测。
+
+- Debian / Ubuntu 系统安装可用 `sudo apt install ./vela_0.9.0_amd64.deb`，ARM64 换用对应文件名。
+- 便携包解压后可直接运行 `./Vela` 或 `./vesh`。先运行 `./Vela --verify-install` 检查内容。普通用户可运行 `./Vela --install-user` 安装，重复安装新版后可通过 `~/.local/bin/vela --rollback-user` 回退到上一份。
+- 运行 `./Vela --check-update` 检查新版本，连接问题可运行 `./Vela --diagnose-update`。图形界面可下载并校验更新，安装仍由用户确认和操作。
+- 在工作区暂停任务会保存任务名与步骤类型。恢复时需要重新填写参数和授权。退出前核对待处理补丁。撤销快照以用户私有权限保存明文，敏感项目请评估存储风险。
+- 密钥默认限应用会话。保存至桌面密钥库需要 Secret Service 和 `gir1.2-secret-1`，可在模型面板中确认保存、读取或删除。
 
 ## Windows 第一次使用
 
