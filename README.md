@@ -1,10 +1,10 @@
-# Vela · Windows 4.5.0 与 Linux 0.9.0
+# Vela · Windows 5.0.0 与 Linux 0.9.0
 
 EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件、表格和脚本，也可以选择接入模型，逐步审阅项目修复。
 
 | 平台 | 程序与安装包 | 哈希与版本说明 |
 | --- | --- | --- |
-| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/Vela-4.5.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v4.5.0/SHA256SUMS.txt) · [4.5.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.5.0) |
+| Windows x64 | [Vela.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v5.0.0/Vela.exe) · [独立 vesh.exe](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v5.0.0/vesh.exe) · [离线 ZIP](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v5.0.0/Vela-5.0.0-win-x64.zip) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/v5.0.0/SHA256SUMS.txt) · [5.0.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v5.0.0) |
 | Linux x64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/vela_0.9.0_amd64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Vela-0.9.0-linux-x64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Linux-SHA256SUMS.txt) · [0.9.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.9.0) |
 | Linux ARM64 预览 | [DEB](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/vela_0.9.0_arm64.deb) · [便携版](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Vela-0.9.0-linux-arm64.tar.gz) | [SHA-256](https://github.com/Eric-lab-cpu/Vela-Releases/releases/download/linux-v0.9.0/Linux-SHA256SUMS.txt) · [0.9.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/linux-v0.9.0) |
 
@@ -13,6 +13,12 @@ EricStudio 开发的中文桌面终端。可以直接用 Vela Shell 处理文件
 请选择表中的发行附件。GitHub 自动生成的 Source code 压缩包仅包含发行仓库说明。部分包中保留了打包时的候选版说明，发布状态以本页链接的 Releases 为准。
 
 ## 本次更新
+
+- **[Windows 5.0.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v5.0.0)** 在本机 Vela Shell 中按 Ctrl Shift P，打开「项目工作台」。用 `项目检查 | 表格` 查看当前目录及子目录的脚本问题。严格检查可运行 `vesh -c "check-workspace --strict"`。工作台支持打开执行记录和 Agent 审阅草稿。
+- **[4.9.0 预发行](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.9.0)** 优化整数排序与 MCP 读取，加入 CommonJS 测试目标识别。
+- **[4.8.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.8.0)** 新增声明式扩展 SDK 2、工具单独授权与撤权。可用 `plugin sdk` 查看契约。
+- **[4.7.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.7.0)** 新增软件中心、开发环境识别、外部归并排序和 Agent 任务进度。软件中心先生成方案，部分管理器只提供命令草稿。
+- **[4.6.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.6.0)** 增强独立窗口、SSH 工作区、脚本符号导航和调试器观察。
 
 - **Windows 4.5.0** 支持后台作业排队、CPU 和内存限制。打开 Agent → 工具 → 工具与授权，可选择本机模型、按工具实测结果自动选模、设置轮数与时间上限，或请求第二个模型复核。自动探测可能产生费用，远程探测和复核均需确认。
 - **[Windows 4.4.0](https://github.com/Eric-lab-cpu/Vela-Releases/releases/tag/v4.4.0)** 新增 `进程树`、`服务列表` 和文件批处理。`batch rename '*.txt' 草稿 定稿` 只生成预演。先用 `batch show 编号` 核对，再用 `batch apply 编号` 执行，`batch undo 编号` 撤销。外部写入可能造成冲突。
